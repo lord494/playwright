@@ -1,4 +1,5 @@
-import { test, expect } from '../../fixtures/api.fixture';
+import { test } from '../../fixtures/api.fixture';
+import { expect } from '@playwright/test';
 import { Constants } from '../../../helpers/constants';
 import { getDashboardDateRange, getLoadDay, uniqueLoadDayOffset } from '../../../helpers/dateUtilis';
 

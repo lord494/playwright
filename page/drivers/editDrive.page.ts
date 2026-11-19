@@ -12,6 +12,7 @@ export class EditDriver extends BasePage {
     readonly substituteDispatcher: Locator;
     readonly payroll: Locator;
     readonly trailerManager: Locator;
+    readonly recruiter: Locator;
     readonly dissField: Locator;
     readonly diss2Field: Locator;
     readonly diss3Field: Locator;
@@ -46,6 +47,7 @@ export class EditDriver extends BasePage {
     readonly secondPayroll: Locator;
     readonly adminTrailerManager: Locator;
     readonly secondTrailerManager: Locator;
+    readonly playwrightRecruiterOption: Locator;
     readonly adminCompany: Locator;
     readonly secondCompany: Locator;
     readonly truckName: Locator;
@@ -80,6 +82,7 @@ export class EditDriver extends BasePage {
         this.substituteDispatcher = page.getByRole('textbox', { name: 'Substitute Dispatcher' });
         this.payroll = page.getByRole('textbox', { name: 'Payroll' });
         this.trailerManager = page.getByRole('textbox', { name: 'Trailer manager' });
+        this.recruiter = page.getByRole('textbox', { name: 'Recruiter', exact: true });
         this.dissField = page.locator('#dispatcher_ext');
         this.diss2Field = page.locator('#dispatcher_ext_second');
         this.diss3Field = page.locator('#dispatcher_ext_third');
@@ -115,6 +118,7 @@ export class EditDriver extends BasePage {
         this.secondPayroll = page.getByRole('option', { name: 'PayrollTest' });
         this.adminTrailerManager = page.getByRole('option', { name: 'trailer manager' });
         this.secondTrailerManager = page.getByRole('option', { name: 'smeker2trailer' });
+        this.playwrightRecruiterOption = page.getByRole('option', { name: Constants.plawrightRecruiter, exact: true });
         this.adminCompany = page.getByRole('option', { name: 'TC7' });
         this.secondCompany = page.getByRole('option', { name: 'FY' });
         this.truckName = page.getByRole('option', { name: '11996' });
@@ -220,6 +224,86 @@ export class EditDriver extends BasePage {
         }
         await this.editDriverModal.waitFor({ state: 'detached', timeout: 10000 });
         return (await response.json())._id;
+    }
+
+    // === Named field actions for the Add/Edit Driver modal ===
+
+    async enterDriverName(name: string): Promise<void> {
+        await this.fillInputField(this.driverName, name);
+    }
+
+    async enterSecondDriverName(name: string): Promise<void> {
+        await this.fillInputField(this.secondDrverName, name);
+    }
+
+    async selectOwnerFromMenu(ownerOption: Locator): Promise<void> {
+        await this.selectFromMenu(this.owner, ownerOption);
+    }
+
+    async selectDispatcherFromMenu(dispatcherOption: Locator): Promise<void> {
+        await this.selectFromMenu(this.dispatcher, dispatcherOption);
+    }
+
+    async searchAndSelectSubstituteDispatcher(searchText: string, dispatcherOption: Locator): Promise<void> {
+        await this.fillAndSelectOption(this.substituteDispatcher, searchText, dispatcherOption);
+    }
+
+    async selectPayrollFromMenu(payrollOption: Locator): Promise<void> {
+        await this.selectFromMenu(this.payroll, payrollOption);
+    }
+
+    async selectTrailerManagerFromMenu(trailerManagerOption: Locator): Promise<void> {
+        await this.selectFromMenu(this.trailerManager, trailerManagerOption);
+    }
+
+    // Recruiter is an autocomplete that renders its options lazily (only the first ~20),
+    // so type to filter first instead of relying on the option already being in the list.
+    async searchAndSelectRecruiter(searchText: string, recruiterOption: Locator): Promise<void> {
+        await this.fillAndSelectOption(this.recruiter, searchText, recruiterOption);
+    }
+
+    async enterDispatcherExt(ext: string): Promise<void> {
+        await this.fillInputField(this.dissField, ext);
+    }
+
+    async enterSecondDispatcherExt(ext: string): Promise<void> {
+        await this.fillInputField(this.diss2Field, ext);
+    }
+
+    async enterThirdDispatcherExt(ext: string): Promise<void> {
+        await this.fillInputField(this.diss3Field, ext);
+    }
+
+    async enterFourthDispatcherExt(ext: string): Promise<void> {
+        await this.fillInputField(this.diss4Field, ext);
+    }
+
+    async selectCompanyFromMenu(companyOption: Locator): Promise<void> {
+        await this.selectFromMenu(this.company, companyOption);
+    }
+
+    async enterPhone(phone: string): Promise<void> {
+        await this.fillInputField(this.phone, phone);
+    }
+
+    async enterOwnerPhone(phone: string): Promise<void> {
+        await this.fillInputField(this.ownerPhone, phone);
+    }
+
+    async searchAndSelectTruck(truckNumber: string, truckOption: Locator): Promise<void> {
+        await this.fillAndSelectOption(this.truck, truckNumber, truckOption);
+    }
+
+    async searchAndSelectTrailer(trailerNumber: string, trailerOption: Locator): Promise<void> {
+        await this.fillAndSelectOption(this.trailer, trailerNumber, trailerOption);
+    }
+
+    async enterTrailerType(trailerType: string): Promise<void> {
+        await this.fillInputField(this.trailerType, trailerType);
+    }
+
+    async enterNote(note: string): Promise<void> {
+        await this.fillInputField(this.noteBox, note);
     }
 
     async openTrailerHistory(): Promise<void> {

@@ -11,6 +11,7 @@ export class DriverOverviewPage extends BasePage {
     readonly deleteIcon: Locator;
     readonly driverNameColumn: Locator;
     readonly userColumn: Locator;
+    readonly recruitmentColumn: Locator;
     readonly boardColumn: Locator;
     readonly trailerTypeColumn: Locator;
     readonly dispExtColumn: Locator;
@@ -44,27 +45,26 @@ export class DriverOverviewPage extends BasePage {
         super(page);
         this.page = page;
         this.addDriverButton = page.locator('.mdi.mdi-plus');
-        this.driversWithNoTruckOrTrailerFilter = page.locator('.v-select').filter({ hasText: 'Drivers with no truck or trailer' });
-        // single-line field: its "Search" label leaves the DOM once the field has a value,
-        // so the accessible name can't be used
+        this.driversWithNoTruckOrTrailerFilter = page.locator('.v-select').filter({ hasText: 'Drivers with no truck, trailer or recruiter' });
         this.searchInputField = page.locator('.v-card__title .v-text-field:not(.v-select) input');
         this.employmentHistoryIcon = page.locator('.mdi-history');
         this.pencilIcon = page.locator('.mdi-pencil');
         this.deleteIcon = page.locator('.mdi-delete');
         this.driverNameColumn = page.locator('tr td:nth-child(1)');
         this.userColumn = page.locator('tr td:nth-child(2)');
-        this.boardColumn = page.locator('tr td:nth-child(3)');
-        this.trailerTypeColumn = page.locator('tr td:nth-child(4)');
-        this.dispExtColumn = page.locator('tr td:nth-child(5)');
-        this.companyColumn = page.locator('tr td:nth-child(7)');
-        this.truckColumn = page.locator('tr td:nth-child(8)');
+        this.recruitmentColumn = page.locator('tr td:nth-child(3)');
+        this.boardColumn = page.locator('tr td:nth-child(4)');
+        this.trailerTypeColumn = page.locator('tr td:nth-child(5)');
+        this.dispExtColumn = page.locator('tr td:nth-child(6)');
+        this.companyColumn = page.locator('tr td:nth-child(8)');
+        this.truckColumn = page.locator('tr td:nth-child(9)');
         this.truckColumnLinks = this.truckColumn.locator('a.table-link');
-        this.trailerColumn = page.locator('tr td:nth-child(9)');
-        this.phoneColumn = page.locator('tr td:nth-child(10)');
-        this.lbColumn = page.locator('tr td:nth-child(11)');
-        this.safetyColumn = page.locator('tr td:nth-child(12)');
-        this.hasApp = page.locator('tr td:nth-child(13)');
-        this.isActiveColumn = page.locator('tr td:nth-child(13)');
+        this.trailerColumn = page.locator('tr td:nth-child(10)');
+        this.phoneColumn = page.locator('tr td:nth-child(11)');
+        this.lbColumn = page.locator('tr td:nth-child(12)');
+        this.safetyColumn = page.locator('tr td:nth-child(13)');
+        this.hasApp = page.locator('tr td:nth-child(14)');
+        this.isActiveColumn = page.locator('tr td:nth-child(15)');
         this.drivertsWithNoTruckOption = page.getByRole('option', { name: 'Drivers with no truck', exact: true });
         this.driversWithNoTrailerOption = page.getByRole('option', { name: 'Drivers with no trailer', exact: true });
         this.noDataAvailableLocator = page.locator('.v-data-table__empty-wrapper');
