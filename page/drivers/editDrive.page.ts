@@ -82,7 +82,7 @@ export class EditDriver extends BasePage {
         this.substituteDispatcher = page.getByRole('textbox', { name: 'Substitute Dispatcher' });
         this.payroll = page.getByRole('textbox', { name: 'Payroll' });
         this.trailerManager = page.getByRole('textbox', { name: 'Trailer manager' });
-        this.recruiter = page.getByRole('textbox', { name: 'Recruiter', exact: true });
+        this.recruiter = page.getByRole('textbox', { name: 'Driver recruiter', exact: true });
         this.dissField = page.locator('#dispatcher_ext');
         this.diss2Field = page.locator('#dispatcher_ext_second');
         this.diss3Field = page.locator('#dispatcher_ext_third');
