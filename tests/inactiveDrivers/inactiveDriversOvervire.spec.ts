@@ -59,7 +59,7 @@ test('Korisnik moze da otvori truck sranicu kada klikne na truck broj iz truck k
     await expect(inactiveDriverSetup.page).toHaveURL('trucks/all?search=' + clickedValue);
 });
 
-test('Korisnik moze da otvori truck sranicu kada klikne na trialer broj iz trailer kolone', async ({ inactiveDriverSetup }) => {
+test('Korisnik moze da otvori trailer sranicu kada klikne na trialer broj iz trailer kolone', async ({ inactiveDriverSetup }) => {
     let clickedValue = '';
     const trailerCells = await inactiveDriverSetup.trailerColumn.all();
     for (let i = 0; i < trailerCells.length; i++) {
